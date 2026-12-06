@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Vehicle_Dealer__c</fullName>
+    <label>Dealer location</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>vizag</fullName>
+                <default>false</default>
+                <label>vizag</label>
+            </value>
+            <value>
+                <fullName>vijaywada</fullName>
+                <default>false</default>
+                <label>vijaywada</label>
+            </value>
+            <value>
+                <fullName>vizianagaram</fullName>
+                <default>false</default>
+                <label>vizianagaram</label>
+            </value>
+            <value>
+                <fullName>etc</fullName>
+                <default>false</default>
+                <label>etc</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
