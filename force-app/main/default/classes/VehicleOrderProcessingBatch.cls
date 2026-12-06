@@ -11,8 +11,22 @@ public with sharing class VehicleOrderProcessingBatch
 
     public void execute(
         Database.BatchableContext context,
-        List<Vehicle_Order__c> orders
+        List<Vehicle_Order__c> batchOrders
     ) {
+        Set<Id> orderIds = new Set<Id>();
+        for (Vehicle_Order__c orderRecord : batchOrders) {
+            orderIds.add(orderRecord.Id);
+        }
+        List<Vehicle_Order__c> orders = [
+            SELECT Id, Vehicle__c, Dealer__c, Quantity__c, Status__c
+            FROM Vehicle_Order__c
+            WHERE Id IN :orderIds AND Status__c = 'Pending'
+            FOR UPDATE
+        ];
+        if (orders.isEmpty()) {
+            return;
+        }
+
         Set<Id> vehicleIds = new Set<Id>();
         Set<Id> dealerIds = new Set<Id>();
         for (Vehicle_Order__c orderRecord : orders) {
